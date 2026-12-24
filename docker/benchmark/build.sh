@@ -1,18 +1,27 @@
 #!/bin/bash -e
 SCRIPT_DIR=$(dirname $(realpath $0))
-IMAGE_PREFIX=dcfuzz_bench2
+# IMAGE_PREFIX=dcfuzz_bench_remain6
+IMAGE_PREFIX=dcfuzz_bench_cjpeg2
+# IMAGE_PREFIX=dcfuzz_bench11_1
 FUZZER_PREFIX=fuzzer_base3
 
 fuzzer_list=(
     # asan
+    # asan_remain
     # aflgo
+    # aflgo_remain
     # windranger
+    # windranger_remain
     # dafl
+    dafl_remain
     # patch
     # coverage
     # score    
-    native
-    # dominator
+    # native
+    # native_remain
+    # dominator_new
+    # dominator_new_remain
+    # dominator_newcheck    
     # selectfuzz
 )
 
@@ -62,7 +71,3 @@ fi
 popd
 
 wait
-
-
-
-

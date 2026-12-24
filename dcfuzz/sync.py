@@ -357,13 +357,9 @@ def sync2(target: str, fuzzers: List[str], host_root_dir: Path):
     
     # logging.info(f'sync 006 - update global queue XXX')
     
-    # 1.5. select only top-k seeds per src fuzzer
-    selected_test_cases = select_top_sync_test_cases(
-        target=target,
-        host_root_dir=host_root_dir,
-        test_cases=global_new_test_cases,
-        limit=SYNC_TOP_K
-    )
+    # 1.5. Sync all newly discovered, checksum-deduplicated seeds.
+    # Do not filter by top-K dominator coverage or semantic relevance.
+    selected_test_cases = global_new_test_cases
 
     logger.info(
         f"sync 708 - global new seeds={len(global_new_test_cases)}, "

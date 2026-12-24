@@ -24,6 +24,8 @@ class ArgsParser(Tap):
 
         DEFAULT_PREP_TIME = config['scheduler']['prep_time']
         DEFAULT_FOCUS_TIME = config['scheduler']['focus_time']
+        DEFAULT_WEIGHT  = 20
+        DEFAULT_TOPK = 10
         available_fuzzers = list(config['fuzzer'].keys())
         available_targets = list(config['target'].keys())
 
@@ -64,6 +66,18 @@ class ArgsParser(Tap):
                 type=int,
                 default=DEFAULT_FOCUS_TIME,
                 help="focus phase time (default=300)")
+        
+        self.add_argument(
+                "-w", "--weight",
+                type=int,
+                default=DEFAULT_WEIGHT,
+                help="execution time (default=20)")
+
+        self.add_argument(
+                "-k", "--topk",
+                type=int,
+                default=DEFAULT_TOPK,
+                help="execution time (default=10)")            
 
 
         self.add_argument(

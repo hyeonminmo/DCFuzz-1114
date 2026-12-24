@@ -33,7 +33,7 @@ def parse_args(raw_args=None):
                    "--group",
                    type=str,
                    help="group",
-                   choices=['binutils','swftophp'],
+                   choices=['binutils','swftophp','libjpeg','lrzip','libxml2'],
                    required=True)
     p.add_argument("-p", "--program", type=str, help="program", required=True)
     p.add_argument("--args", type=str, help="program argument", required=True)

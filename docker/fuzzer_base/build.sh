@@ -16,7 +16,10 @@ fuzzer_list=(
     #windranger_dup_test
     #dafl_dup_test
     #selectfuzz_prob_test
-    dominator
+    #dominator
+    #dominator_smlta
+    dominator_new
+    # dominator_newcheck
 )
 
 USER=$(id -un)

@@ -26,6 +26,7 @@ CONFIG: Dict = {
         'focus_time': 300,
         'coverage_update_time': 30,
         'sync_time': 300,
+        'weight': 20,
         'sync_top_k': 10,
         'timeout': '86400'
     },
@@ -88,6 +89,30 @@ CONFIG: Dict = {
     },
     # each target has a group like e
     'target': {
+        'cjpeg-2018-14498': {
+            'group': 'libjpeg',
+            'seed': '/benchmark/seed/libjpeg',
+            'args': {
+                'default': '-outfile /dev/null @@',
+            }
+        },
+        'cjpeg-2020-13790': {
+            'group': 'libjpeg',
+            'seed': '/benchmark/seed/libjpeg',
+            'args': {
+                'default': '-outfile /dev/null @@',
+            }
+        },
+        'cxxfilt-2016-4487': {
+            'group': 'binutils',
+            'seed': '/benchmark/seed/cxxfilt',
+            #'dict': 'jpeg.dict',
+            # default is AFL-style (@@ for input file)
+            'args': {
+                'default': '',
+            }
+            # fuzzers that do not support this target.
+        },
         'cxxfilt-2016-4489': {
             'group': 'binutils',
             'seed': '/benchmark/seed/cxxfilt',
@@ -161,6 +186,33 @@ CONFIG: Dict = {
                 'default': '-A -a -l -S -s --special-syms --synthetic --with-symbol-versions -D @@',
             }
         },
+        'objcopy-2017-8393': {
+            'group': 'binutils',
+            'seed': '/benchmark/seed/objcopy-2017-8393',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '--compress-debug-sections @@ out',
+            }
+        },
+        'objcopy-2017-8394': {
+            'group': 'binutils',
+            'seed': '/benchmark/seed/objcopy-2017-8394',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '-Gs @@ out',
+            }
+        },
+        'objcopy-2017-8395': {
+            'group': 'binutils',
+            'seed': '/benchmark/seed/objcopy-2017-8395',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '--compress-debug-sections @@ out',
+            }
+        },
         'objdump-2017-8392': {
             'group': 'binutils',
             'seed': '/benchmark/seed/objdump-2017-8392',
@@ -197,6 +249,42 @@ CONFIG: Dict = {
                 'default': '-W @@',
             }
         },
+        'objdump-2018-17360': {
+            'group': 'binutils',
+            'seed': '/benchmark/seed/objdump-2018-17360',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '--dwarf-check -C -g -f -dwarf -x @@',
+            }
+        },
+        'strip-2017-7303': {
+            'group': 'binutils',
+            'seed': '/benchmark/seed/strip-2017-7303',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '-o /dev/null @@',
+            }
+        },
+        'lrzip-2017-8846': {
+            'group': 'lrzip',
+            'seed': '/benchmark/seed/lrzip-2017-8846',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '-m 10 -t @@',
+            }
+        },
+        'lrzip-2018-11496': {
+            'group': 'lrzip',
+            'seed': '/benchmark/seed/lrzip-2018-11496',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '-t @@',
+            }
+        },
         'swftophp-2016-9827': {
             'group': 'swftophp',
             'seed': '/benchmark/seed/swftophp-2016-9827',
@@ -224,15 +312,6 @@ CONFIG: Dict = {
                 'default': '@@',
             }
         },
-        'swftophp-2017-9988': {
-            'group': 'swftophp',
-            'seed': '/benchmark/seed/swftophp-2017-9988',
-            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
-            #'dict': 'jpeg.dict',
-            'args': {
-                'default': '@@',
-            }
-        },
         'swftophp-2017-11728': {
             'group': 'swftophp',
             'seed': '/benchmark/seed/swftophp-2017-11728',
@@ -245,6 +324,32 @@ CONFIG: Dict = {
         'swftophp-2017-11729': {
             'group': 'swftophp',
             'seed': '/benchmark/seed/swftophp-2017-11729',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '@@',
+            }
+        },
+        'swftophp-2017-7578': {
+            'group': 'swftophp',
+            'seed': '/benchmark/seed/swftophp-2017-7578',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '@@',
+            }
+        },'swftophp-2017-9988': {
+            'group': 'swftophp',
+            'seed': '/benchmark/seed/swftophp-2017-9988',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '@@',
+            }
+        },
+        'swftophp-2018-11095': {
+            'group': 'swftophp',
+            'seed': '/benchmark/seed/swftophp-2018-11095',
             #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
             #'dict': 'jpeg.dict',
             'args': {
@@ -331,6 +436,33 @@ CONFIG: Dict = {
             'args': {
                 'default': '@@',
             }
+        },
+        'xmllint-2017-5969': {
+            'group': 'libxml2',
+            'seed': '/benchmark/seed/xmllint-2017-5969',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '--recover @@',
+            }
+        },
+        'xmllint-2017-9047': {
+            'group': 'libxml2',
+            'seed': '/benchmark/seed/xmllint-2017-9047',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '--valid @@',
+            }
+        },
+        'xmllint-2017-9048': {
+            'group': 'libxml2',
+            'seed': '/benchmark/seed/xmllint-2017-9048',
+            #'code_dir': 'unibench/gdk-pixbuf-2.31.1',
+            #'dict': 'jpeg.dict',
+            'args': {
+                'default': '--valid @@',
+            }
         }
     }
 
@@ -341,13 +473,6 @@ CONFIG: Dict = {
 FUZZERS = [ 'aflgo', 'windranger', 'dafl' ]
 
 DATABASE_DIR= tempfile.mkdtemp()
-
-
-
-
-
-
-
 
 
 

@@ -1,0 +1,81 @@
+#FROM fuzzer_base3/aflgo AS aflgo
+FROM fuzzer_base3/dominator
+
+FROM dcfuzz_benchtest1/dafl_remain AS dafl_1
+FROM dcfuzz_benchtest2/dafl_remain AS dafl_2
+FROM dcfuzz_benchtest3_1/dafl_remain AS dafl_3_1
+FROM dcfuzz_benchtest5/dafl_remain AS dafl_5
+
+# FROM dcfuzz_benchtest6/dafl_remain AS dafl_6
+# FROM dcfuzz_benchtest7/dafl_remain AS dafl_7
+# FROM dcfuzz_benchtest6/dominator AS dafl_6
+# FROM selectfuzz_nm AS nm
+# FROM selectfuzz_odj AS odj
+# FROM selectfuzz_cxx AS cxx
+
+FROM ubuntu:20.04
+
+ARG USER
+ARG UID
+ARG GID
+
+SHELL ["/bin/bash", "-c"]
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONIOENCODING=utf8 \
+    LC_ALL=C.UTF-8 \
+    LANG=C.UTF-8
+
+### Copy fuzzer and builded program docker image 
+
+
+## Copy fuzzer image
+
+COPY --chown=$UID:$GID --from=dafl_1 /benchmark/bin /benchmark/bin
+COPY --chown=$UID:$GID --from=dafl_2 /benchmark/bin /benchmark/bin
+COPY --chown=$UID:$GID --from=dafl_3_1 /benchmark/bin /benchmark/bin
+COPY --chown=$UID:$GID --from=dafl_5 /benchmark/bin /benchmark/bin
+# COPY --chown=$UID:$GID --from=dafl_6 /benchmark /benchmark
+# COPY --chown=$UID:$GID --from=dafl_7 /benchmark /benchmark
+
+COPY --chown=$UID:$GID --from=dafl_1 /benchmark/DAFL-input /benchmark/DAFL-input
+COPY --chown=$UID:$GID --from=dafl_2 /benchmark/DAFL-input /benchmark/DAFL-input
+COPY --chown=$UID:$GID --from=dafl_3_1 /benchmark/DAFL-input /benchmark/DAFL-input
+COPY --chown=$UID:$GID --from=dafl_5 /benchmark/DAFL-input /benchmark/DAFL-input
+
+
+COPY --chown=$UID:$GID --from=dafl_1 /benchmark/smake-out /benchmark/smake-out
+COPY --chown=$UID:$GID --from=dafl_2 /benchmark/smake-out /benchmark/smake-out
+COPY --chown=$UID:$GID --from=dafl_3_1 /benchmark/smake-out /benchmark/smake-out
+COPY --chown=$UID:$GID --from=dafl_5 /benchmark/smake-out /benchmark/smake-out
+
+COPY --chown=$UID:$GID --from=dafl_1 /benchmark/seed /benchmark/seed
+COPY --chown=$UID:$GID --from=dafl_2 /benchmark/seed /benchmark/seed
+COPY --chown=$UID:$GID --from=dafl_3_1 /benchmark/seed /benchmark/seed
+COPY --chown=$UID:$GID --from=dafl_5 /benchmark/seed /benchmark/seed
+
+# COPY --chown=$UID:$GID --from=dafl_1 /seed /seed
+# COPY --chown=$UID:$GID --from=dafl_2 /seed /seed
+# COPY --chown=$UID:$GID --from=dafl_2_1 /seed /seed
+# COPY --chown=$UID:$GID --from=dafl_3 /seed /seed
+# COPY --chown=$UID:$GID --from=dafl_4 /seed /seed
+# COPY --chown=$UID:$GID --from=dafl_5 /seed /seed
+# COPY --chown=$UID:$GID --from=dafl_6 /seed /seed
+# COPY --chown=$UID:$GID --from=dafl_7 /seed /seed
+
+# COPY --chown=$UID:$GID --from=libming16 /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=libming17 /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=libming18 /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=libming19 /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=libming20 /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=nm /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=odj /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=cxx /info/SelectFuzz /info/SelectFuzz
+
+## Copy program with each fuzzer image 
+
+RUN apt-get update && apt-get upgrade -y
+
+WORKDIR /benchmark
+
+

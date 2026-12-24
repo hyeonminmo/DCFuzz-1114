@@ -6,16 +6,16 @@ FROM fuzzer_base3/windranger_dup_test AS windranger
 FROM fuzzer_base3/dafl_dup_test AS dafl
 # FROM fuzzer_base3/selectfuzz_prob AS selectfuzz_prob
 FROM fuzzer_base3/score AS score
-FROM fuzzer_base3/dominator AS dominator
+FROM fuzzer_base3/dominator_new AS dominator
 
 
-FROM dcfuzz_bench/aflgo AS bench_aflgo
-FROM dcfuzz_bench2/windranger AS bench_windranger
-FROM dcfuzz_bench2/dafl AS bench_dafl
+FROM dcfuzz_bench/aflgo_full AS bench_aflgo
+FROM dcfuzz_bench/windranger_full AS bench_windranger
+FROM dcfuzz_bench/dafl_full AS bench_dafl
 # FROM dcfuzz_bench3/selectfuzz AS bench_selectfuzz
-FROM dcfuzz_bench/asan AS bench_asan
-FROM dcfuzz_bench/native AS bench_native
-FROM dcfuzz_bench/dominator AS bench_dominator
+FROM dcfuzz_bench/asan_full AS bench_asan
+FROM dcfuzz_bench/native_full AS bench_native
+FROM dcfuzz_bench/dominator_full AS bench_dominator
 
 
 #FROM dcfuzz_bench/patch AS bench_patch
@@ -91,7 +91,7 @@ COPY --chown=$UID:$GID --from=bench_dominator /benchmark/bin /benchmark/bin
 # Copy 
 COPY --chown=$UID:$GID --from=bench_aflgo /benchmark /benchmark
 COPY --chown=$UID:$GID --from=bench_dafl /benchmark /benchmark
-COPY --chown=$UID:$GID --from=bench_dafl /benchmark /benchmark
+
 
 #COPY --chown=$UID:$GID --from=bench_aflgo /benchmark/poc /benchmark/
 #COPY --chown=$UID:$GID --from=bench_aflgo /benchmark/seed /benchmark/seed

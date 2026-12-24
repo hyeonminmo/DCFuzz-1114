@@ -1,0 +1,26 @@
+dcfuzz -o output -f aflgo windranger dafl --prep 30 -t swftophp-2016-9827
+
+dcfuzz -o output -f aflgo windranger dafl --prep 60 --focus 30 -T 3000 -t swftophp-2016-9827
+
+dcfuzz -o output -f aflgo -T 86400 -t cxxfilt-2016-4489
+dcfuzz -o output -f aflgo -T 86400 -t cxxfilt-2016-4490
+
+dcfuzz -o output -f aflgo -T 60 -t cxxfilt-2016-4489
+dcfuzz -o output -f aflgo -T 120 -t cxxfilt-2016-4490
+
+dcfuzz -o output -f aflgo -T 86400 -t nm-2017-14940
+
+dcfuzz -o output -f aflgo -T 300 -t objdump-2017-8392
+
+dcfuzz -o output -f aflgo -T 300 -t swftophp-2016-9827
+
+dcfuzz -o output -f windranger -T 120 -t cxxfilt-2016-4489
+
+dcfuzz -o output -f dafl -T 1800 -t swftophp-2016-9831
+
+dcfuzz -o output -f dafl -T 120 -t nm-2017-14940
+
+
+ctodcfuzzer -o output_cxxfilt -f dafl windranger aflgo --focus 30 -T 60 -t cxxfilt-2016-4489
+
+SYNC_TOP_K
