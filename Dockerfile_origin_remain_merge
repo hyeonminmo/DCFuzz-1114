@@ -1,0 +1,35 @@
+FROM dcfuzz_bench/windranger_remain AS windranger_remain
+
+FROM dcfuzz_bench2/windranger
+# FROM ubuntu:20.04
+
+ARG USER
+ARG UID
+ARG GID
+
+SHELL ["/bin/bash", "-c"]
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONIOENCODING=utf8 \
+    LC_ALL=C.UTF-8 \
+    LANG=C.UTF-8
+
+### Copy fuzzer and builded program docker image 
+
+
+## Copy fuzzer image
+COPY --chown=$UID:$GID --from=windranger_remain /benchmark /benchmark
+
+
+# COPY --chown=$UID:$GID --from=windranger_remain /benchmark/seed /benchmark/seed
+
+
+
+
+## Copy program with each fuzzer image 
+
+RUN apt-get update && apt-get upgrade -y
+
+WORKDIR /benchmark
+
+

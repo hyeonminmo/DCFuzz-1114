@@ -113,6 +113,11 @@ SLICE_TARGETS = {
             '2016-9827', '2016-9829', '2016-9831', '2017-9988', '2017-11728', '2017-11729'
         ]
     },
+    'swftophp-4.7.1': {
+        'frontend':'cil',
+        'entry_point':'main',
+        'bugs': ['2017-7578']
+    },
      'swftophp-4.8': {
         'frontend':'cil',
         'entry_point':'main',
@@ -122,6 +127,16 @@ SLICE_TARGETS = {
         'frontend':'cil',
         'entry_point':'main',
         'bugs': ['2019-9114']
+    },
+    'lrzip-ed51e14': {
+        'frontend':'clang',
+        'entry_point':'main',
+        'bugs': ['2018-11496']
+    },
+    'lrzip-9de7ccb': {
+        'frontend':'clang',
+        'entry_point':'main',
+        'bugs': ['2017-8846']
     },
     'cxxfilt': {
         'frontend': 'cil',

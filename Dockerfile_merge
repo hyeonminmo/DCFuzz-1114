@@ -1,0 +1,70 @@
+#FROM fuzzer_base3/aflgo AS aflgo
+FROM fuzzer_base3/dominator
+
+FROM dcfuzz_benchfix1/dominator_new AS dominator_1
+FROM dcfuzz_benchfix2/dominator_new AS dominator_2
+FROM dcfuzz_benchfix2_1/dominator_new AS dominator_2_1
+FROM dcfuzz_benchfix2_3/dominator_new AS dominator_2_3
+FROM dcfuzz_benchfix3/dominator_new AS dominator_3
+FROM dcfuzz_benchfix4/dominator_new AS dominator_4
+FROM dcfuzz_benchfix5/dominator_new AS dominator_5
+# FROM dcfuzz_benchfix6/dominator_new AS dominator_6
+# FROM dcfuzz_benchfix7/dominator_new AS dominator_7
+# FROM dcfuzz_benchfix6/dominator AS dominator_6
+# FROM selectfuzz_nm AS nm
+# FROM selectfuzz_odj AS odj
+# FROM selectfuzz_cxx AS cxx
+
+FROM ubuntu:20.04
+
+ARG USER
+ARG UID
+ARG GID
+
+SHELL ["/bin/bash", "-c"]
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONIOENCODING=utf8 \
+    LC_ALL=C.UTF-8 \
+    LANG=C.UTF-8
+
+### Copy fuzzer and builded program docker image 
+
+
+## Copy fuzzer image
+
+COPY --chown=$UID:$GID --from=dominator_1 /benchmark /benchmark
+COPY --chown=$UID:$GID --from=dominator_2 /benchmark /benchmark
+COPY --chown=$UID:$GID --from=dominator_2_1 /benchmark /benchmark
+COPY --chown=$UID:$GID --from=dominator_2_3 /benchmark /benchmark
+COPY --chown=$UID:$GID --from=dominator_3 /benchmark /benchmark
+COPY --chown=$UID:$GID --from=dominator_4 /benchmark /benchmark
+COPY --chown=$UID:$GID --from=dominator_5 /benchmark /benchmark
+# COPY --chown=$UID:$GID --from=dominator_6 /benchmark /benchmark
+# COPY --chown=$UID:$GID --from=dominator_7 /benchmark /benchmark
+
+# COPY --chown=$UID:$GID --from=dominator_1 /seed /seed
+# COPY --chown=$UID:$GID --from=dominator_2 /seed /seed
+# COPY --chown=$UID:$GID --from=dominator_2_1 /seed /seed
+# COPY --chown=$UID:$GID --from=dominator_3 /seed /seed
+# COPY --chown=$UID:$GID --from=dominator_4 /seed /seed
+# COPY --chown=$UID:$GID --from=dominator_5 /seed /seed
+# COPY --chown=$UID:$GID --from=dominator_6 /seed /seed
+# COPY --chown=$UID:$GID --from=dominator_7 /seed /seed
+
+# COPY --chown=$UID:$GID --from=libming16 /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=libming17 /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=libming18 /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=libming19 /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=libming20 /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=nm /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=odj /info/SelectFuzz /info/SelectFuzz
+# COPY --chown=$UID:$GID --from=cxx /info/SelectFuzz /info/SelectFuzz
+
+## Copy program with each fuzzer image 
+
+RUN apt-get update && apt-get upgrade -y
+
+WORKDIR /benchmark
+
+

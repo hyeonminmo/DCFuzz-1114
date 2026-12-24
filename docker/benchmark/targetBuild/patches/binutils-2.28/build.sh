@@ -29,7 +29,7 @@ inject_hit_by_name_line() {
 
   adjusted_line=$((line + offset))
 
-  # 특정 라인
+
   local indent
   local insert
   indent="$(sed -n "${adjusted_line}p" "$file" | sed -E 's/^([[:space:]]*).*/\1/')"
